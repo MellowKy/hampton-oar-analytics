@@ -26,8 +26,12 @@ land untouched with a manifest (source URL, rows, SHA-256).
 
 Phase 2: silver conformed tables in DuckDB, one per component at a
 documented grain keyed by UNITID and year, with grain, key, and
-referential data tests that fail the build. Gold marts and dashboards
-follow in later phases.
+referential data tests that fail the build.
+
+Phase 3: gold BI marts — one institution profile row per institution
+with enrollment, admissions funnel rates, awards, aid/net price, and
+finance per student, each beside its peer-group median (sector + level
++ control), plus completions by program. Dashboards follow in Phase 4.
 
 ## Run it
 
@@ -35,6 +39,7 @@ follow in later phases.
 uv sync
 uv run python -m university_analytics.pull_ipeds --year 2023
 uv run python -m university_analytics.build_silver --year 2023
+uv run python -m university_analytics.build_gold
 uv run pytest
 ```
 

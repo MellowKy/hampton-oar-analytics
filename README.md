@@ -31,15 +31,16 @@ referential data tests that fail the build.
 Phase 3: gold BI marts — one institution profile row per institution
 with enrollment, admissions funnel rates, awards, aid/net price, and
 finance per student, each beside its peer-group median (sector + level
-+ control), plus completions by program. Dashboards follow in Phase 4.
++ control), plus completions by program.
+
+Phase 4: one-command pipeline and fresh-clone verification
+(`docs/verify-log.md`). Superset serves the gold marts via Docker.
 
 ## Run it
 
 ```bash
 uv sync
-uv run python -m university_analytics.pull_ipeds --year 2023
-uv run python -m university_analytics.build_silver --year 2023
-uv run python -m university_analytics.build_gold
+uv run python -m university_analytics.run_pipeline --year 2023
 uv run pytest
 ```
 

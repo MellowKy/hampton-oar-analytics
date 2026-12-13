@@ -22,3 +22,5 @@ venv/
 superset_home/
 # Bronze raw downloads are reproducible via the pull script
 data/bronze/
+
+data/silver/

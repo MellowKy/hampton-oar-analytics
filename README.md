@@ -21,15 +21,20 @@ flowchart LR
     E --> F[Superset dashboards]
 ```
 
-Phase 1 (this branch): the scripted IPEDS pull into bronze. All seven
-components land untouched with a manifest (source URL, rows, SHA-256).
-Silver, gold, and dashboards follow in later phases.
+Phase 1: the scripted IPEDS pull into bronze — all seven components
+land untouched with a manifest (source URL, rows, SHA-256).
+
+Phase 2: silver conformed tables in DuckDB, one per component at a
+documented grain keyed by UNITID and year, with grain, key, and
+referential data tests that fail the build. Gold marts and dashboards
+follow in later phases.
 
 ## Run it
 
 ```bash
 uv sync
 uv run python -m university_analytics.pull_ipeds --year 2023
+uv run python -m university_analytics.build_silver --year 2023
 uv run pytest
 ```
 

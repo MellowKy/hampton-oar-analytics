@@ -1,0 +1,22 @@
+# Ignore raw Excel and CSV data sets (Critical for data privacy)
+data/
+*.xlsx
+*.xls
+*.csv
+
+# Ignore local DuckDB database directories and files
+.duckdb/
+*.db
+*.duckdb
+
+# Ignore local Python cache and virtual environment files
+.cache/
+__pycache__/
+venv/
+.env
+
+# Ignore PyCharm IDE configuration files
+.idea/
+
+.DS_Store
+superset_home/

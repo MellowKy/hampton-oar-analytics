@@ -55,6 +55,12 @@ cp .env.example .env   # set a long random SUPERSET_SECRET_KEY
 docker compose up
 ```
 
+## Security and compliance
+
+Public IPEDS aggregates only — no PII, no student records (FERPA), no
+health data (HIPAA), no internal institutional data, no secrets in git.
+See `SECURITY.md` and `docs/data-inventory.md`.
+
 ## License
 
 MIT. See `LICENSE`.
